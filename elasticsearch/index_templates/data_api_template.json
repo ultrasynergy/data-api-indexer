@@ -1,0 +1,44 @@
+{
+  "index_patterns": ["dataapi-*-local"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "5s"
+    },
+    "mappings": {
+      "dynamic": "true",
+      "properties": {
+        "id":          { "type": "keyword" },
+        "source":      { "type": "keyword" },
+        "record_type": { "type": "keyword" },
+        "title":       { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
+        "text":        { "type": "text" },
+        "url":         { "type": "keyword" },
+        "author":      { "type": "keyword" },
+        "created_at":  { "type": "date", "format": "strict_date_optional_time||epoch_millis" },
+        "ingested_at": { "type": "date", "format": "strict_date_optional_time" },
+        "engagement": {
+          "type": "object",
+          "properties": {
+            "likes":     { "type": "long" },
+            "shares":    { "type": "long" },
+            "comments":  { "type": "long" },
+            "retweets":  { "type": "long" },
+            "reactions": { "type": "long" }
+          }
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude":  { "type": "float" },
+            "longitude": { "type": "float" },
+            "place":     { "type": "keyword" },
+            "address":   { "type": "text" }
+          }
+        },
+        "rating": { "type": "float" }
+      }
+    }
+  }
+}

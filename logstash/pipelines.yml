@@ -1,0 +1,8 @@
+# Logstash pipelines registry
+# Mount this file to /usr/share/logstash/config/pipelines.yml inside the container
+
+- pipeline.id: data_api_spool
+  path.config: "/usr/share/logstash/pipeline/data_api_spool.conf"
+  pipeline.workers: 2
+  pipeline.batch.size: 125
+  pipeline.batch.delay: 50
