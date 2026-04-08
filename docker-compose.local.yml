@@ -38,18 +38,15 @@ services:
     container_name: dataapi-logstash
     environment:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-      - SPOOL_ROOT_DIR=/tmp/data-api-spool
-      - LOGSTASH_SINCE_DB_PATH=/var/lib/logstash/sincedb
+      - SPOOL_ROOT_DIR=/data-api-spool
       - INDEX_PREFIX=dataapi
     volumes:
       - ./logstash/pipelines/data_api_spool.conf:/usr/share/logstash/pipeline/data_api_spool.conf:ro
       - ./logstash/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
-      - /tmp/data-api-spool:/tmp/data-api-spool:ro
-      - logstash_sincedb:/var/lib/logstash/sincedb
+      - /home/xander/Documents/tmp/data-api-spool:/data-api-spool:ro
     depends_on:
       elasticsearch:
         condition: service_healthy
 
 volumes:
   es_data:
-  logstash_sincedb:

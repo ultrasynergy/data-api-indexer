@@ -2,7 +2,7 @@
 # Write a sample NDJSON spool file to test Logstash ingestion locally.
 set -euo pipefail
 
-SPOOL_ROOT="${1:-/tmp/data-api-spool}"
+SPOOL_ROOT="${1:-/home/xander/Documents/tmp/data-api-spool}"
 SOURCE="${2:-x_posts}"
 
 DIR="$SPOOL_ROOT/$SOURCE"

@@ -105,7 +105,7 @@ The API is now available at `http://localhost:8000`.
 
 ## Running Logstash locally
 
-Logstash is included in the Docker Compose stack started by `start_local.sh`.
+Logstash is included in the Docker Compose stack started by `start_local.sh`.  
 It watches `/tmp/data-api-spool/**/*.ndjson` for completed spool files.
 
 To produce a sample spool file:
